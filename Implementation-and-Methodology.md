@@ -14,6 +14,7 @@ The core of our infrastructure is a dynamic environment manager based on `conda`
 1.  **Metadata Extraction**: The system parses a `requirements.txt` file located within each talktorial directory. We implemented a custom header format (e.g., `#python=3.12.0`) which the script extracts using regular expressions to determine the specific Python interpreter required.
 2.  **Isolated Virtual Environment**: Using the `subprocess` module, the script queries the local Conda registry. If the required environment is absent, it programmatically triggers the creation of a new environment, ensuring that dependencies for one tutorial do not overwrite or conflict with those of another.
 3.  **Dependency Installation**: Once the environment is created, the framework automatically installs the required packages via `pip`, ensuring that domain-specific libraries (e.g., RDKit, OpenMM, MDTraj) are present. The versions of each packages are maintained within the `requirements.txt` file.
+4.  **Caching**: If the target environment is already exist in the system, then it performs installing the required packages. In this case, any new changes in the package list will be taken into account.
 
 
 ### 2. Jupyter Kernel Synchronization
