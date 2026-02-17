@@ -1,3 +1,7 @@
+# Highlight
+
+To facilitate reproducibility and maintenance, we developed a specialized infrastructure that ensures each tutorial operates within an isolated, on-demand virtual environment. This framework employs a dynamic environment manager that parses tutorial-specific files—including custom metadata headers for Python versioning—to programmatically provision Conda environments via the subprocess module. To eliminate manual configuration errors, the system synchronizes the Jupyter infrastructure by registering local ipykernel instances and modifying notebook metadata using nbformat, ensuring the correct execution environment is linked upon initialization. To ensure computational reproducibility and integrity of these tutorials, we employ a cross-platform GitHub Actions CI/CD pipeline that utilizes pytest and nbval to validate notebook outputs against reference results, ensuring long-term functional stability across diverse operating systems.
+
 ## Infrastructure
 
 To facilitate the reproducibility and mitigating the common issue of dependency conflicts, we ensured that each tutorial operates within a strictly defined, isolated and independent virtual environment.
