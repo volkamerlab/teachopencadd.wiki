@@ -1,4 +1,4 @@
-# Highlight
+# Abstract
 
 To facilitate reproducibility and ease of maintenance, we developed a specialized infrastructure that ensures each tutorial operates within an isolated, on-demand virtual environment. This framework employs a dynamic environment manager that parses tutorial-specific requirement files—incorporating custom metadata headers for Python versioning—to programmatically provision Conda environments via the subprocess module. To eliminate manual configuration errors, the system synchronizes the Jupyter infrastructure by registering local ipykernel instances and modifying notebook metadata using nbformat, ensuring the correct execution environment is linked upon initialization. Furthermore, the dynamic environment manager implements caching logic to bypass redundant environment builds, significantly reducing execution time for previously initialized tutorials. This infrastructure allows for seamless maintenance and project scaling without introducing dependency conflicts with existing features. 
 
