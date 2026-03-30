@@ -1,0 +1,1 @@
+The package versions of each Talktorial is listed in the `asses/pip_package_version` folder of `sepenv` branch.
